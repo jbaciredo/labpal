@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+}

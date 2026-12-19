@@ -1,0 +1,45 @@
+/*
+ * Design tokens.
+ *
+ * Colors live in the Tailwind theme, so each one becomes both a CSS variable
+ * (--color-accent) and a set of utilities (bg-accent, text-accent, border-accent).
+ * "static" makes Tailwind emit every variable, even the ones no component uses yet.
+ */
+@theme static {
+  --color-background: #f5f7f9;
+  --color-surface: #ffffff;
+  --color-border-subtle: #e2e7ec;
+  --color-border-control: #c9d2da;
+  --color-text: #0f1b2d;
+  --color-text-secondary: #556170;
+  --color-text-secondary-strong: #3b4757;
+  --color-accent: #0e7c7b;
+  --color-accent-blue: #1d5fbf;
+  --color-accent-purple: #6d3fc0;
+  --color-done: #15803d;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #8a4b08;
+  --color-warning-panel: #fffbeb;
+  --color-info-bg: #eef4fb;
+  --color-info-text: #1d4f91;
+  --color-calc-bg: #f5f1fd;
+  --color-calc-text: #4c2a99;
+  --color-alarm: #c2410c;
+  --color-disabled-bg: #c7d3d3;
+  --color-disabled-text: #2f3b47;
+}
+
+/*
+ * Sizes that depend on the display mode.
+ * Components read them with Tailwind's variable syntax, e.g. h-(--header-height).
+ * Switching to gloves mode only changes the data-mode attribute on <html>.
+ */
+:root {
+  --header-height: 72px;
+  --header-button-size: 48px;
+}
+
+[data-mode="gloves"] {
+  --header-height: 96px;
+  --header-button-size: 72px;
+}

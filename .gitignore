@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment variables: keep only the example file
+.env
+.env.*
+!.env.example
+
+# Test reports
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Vercel CLI
+.vercel/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
