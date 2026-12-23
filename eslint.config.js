@@ -14,6 +14,26 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
     ],
   },
+  // App code outside the data layer may only use its public entry, so every save
+  // goes through the data store. Tests may look inside the layer.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/data/**", "src/test/**", "**/*.test.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [{ name: "dexie", message: "Use the data store from src/data instead." }],
+          patterns: [
+            {
+              group: ["**/data/*", "!**/data/index", "!**/data/index.ts"],
+              message: "Import from src/data (its index) only.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Must stay last: turns off style rules that would conflict with Prettier.
   prettier,
 ]);
