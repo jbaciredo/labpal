@@ -27,6 +27,7 @@
   --color-alarm: #c2410c;
   --color-disabled-bg: #c7d3d3;
   --color-disabled-text: #2f3b47;
+  --color-switch-track-off: #8a96a3;
 }
 
 /*
@@ -37,9 +38,23 @@
 :root {
   --header-height: 72px;
   --header-button-size: 48px;
+  --header-title-size: 24px;
+  --touch-target-min: 44px;
+  --switch-text-size: 15px;
+  --switch-icon-size: 20px;
+  --switch-track-width: 36px;
+  --switch-track-height: 20px;
+  --switch-knob-size: 14px;
 }
 
 [data-mode="gloves"] {
   --header-height: 96px;
   --header-button-size: 72px;
+  --header-title-size: 30px;
+  --touch-target-min: 64px;
+  --switch-text-size: 19px;
+  --switch-icon-size: 28px;
+  --switch-track-width: 48px;
+  --switch-track-height: 28px;
+  --switch-knob-size: 22px;
 }

@@ -23,6 +23,7 @@ const colorTokens: Record<string, string> = {
   "--color-alarm": "#C2410C",
   "--color-disabled-bg": "#C7D3D3",
   "--color-disabled-text": "#2F3B47",
+  "--color-switch-track-off": "#8A96A3",
 };
 
 const displayFont = "Space Grotesk Variable";
@@ -34,10 +35,8 @@ function toRgb(hex: string): string {
 }
 
 async function setGlovesMode(page: Page, enabled: boolean) {
-  await page.evaluate((on) => {
-    if (on) document.documentElement.dataset.mode = "gloves";
-    else delete document.documentElement.dataset.mode;
-  }, enabled);
+  const toggle = page.getByRole("switch", { name: "Modo guantes" });
+  if ((await toggle.getAttribute("aria-checked")) !== String(enabled)) await toggle.click();
 }
 
 // The shell has no body copy yet, so the tests that need some add their own.
@@ -142,6 +141,14 @@ test("digits are tabular", async ({ page }) => {
 
 test("header is 72px tall in normal mode", async ({ page }) => {
   await expect(page.getByRole("banner")).toHaveCSS("height", "72px");
+});
+
+test("title grows from 24px to 30px in gloves mode", async ({ page }) => {
+  const title = page.getByRole("heading", { level: 1, name: "LabPal" });
+  await expect(title).toHaveCSS("font-size", "24px");
+
+  await setGlovesMode(page, true);
+  await expect(title).toHaveCSS("font-size", "30px");
 });
 
 test("gloves mode resizes the header to 96px without reloading and back to 72px", async ({
